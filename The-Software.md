@@ -1,5 +1,5 @@
-# Software
-The software behind connecting bits is entirely written in javascript and runs on [Node.js](https://nodejs.org/en/). The code written is meant to control the boxes's hardware components, to connect [them](https://github.com/FH-Potsdam/connecting-bits#the-boxes) together and to orchestrate the actions they perform.
+# The code behind connecting-bits
+This project's software is entirely written in javascript and runs on [Node.js](https://nodejs.org/en/). The code written is meant to control the boxes's hardware components, to connect [them](https://github.com/FH-Potsdam/connecting-bits#the-boxes) together and to orchestrate the actions they perform.
 
 The major tools used consist of:
 - [**Johnny-Five**](http://johnny-five.io/): Provides a javascript API to control the hardware components
