@@ -1,5 +1,5 @@
 ###### Quick link: [jsDoc code documentation](http://fh-potsdam.github.io/connecting-bits) 
-[![Javascript documentation](http://fh-potsdam.github.io/connecting-bits/badge.svg)](http://fh-potsdam.github.io/connecting-bits/source.html)
+[![Javascript documentation](http://fh-potsdam.github.io/connecting-bits/badge.svg?build=123)](http://fh-potsdam.github.io/connecting-bits/source.html)
 
 # The code behind connecting-bits
 This project's software is entirely written in javascript and runs on [Node.js](https://nodejs.org/en/). The code written is meant to control the boxes's hardware components, to connect [them](https://github.com/FH-Potsdam/connecting-bits#the-boxes) together and to orchestrate the actions they perform.
