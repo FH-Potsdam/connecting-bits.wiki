@@ -37,6 +37,20 @@ The code is organized in way that separates concerns and that keeps components a
     ├── clientsUtil.js
     └── logUtil.js
 ```
+
+## Orchestration
+### Initialization
+In order to connect the boxes together and to manage at what time which action is to be performed, each Box has been assigned a class that manages itself independently. In other words, for each box there is one instance of the box class with as only difference a configuration object containing a name, a reference to its direct siblings, the relevant mqtt and j5 ids. These unique informations are defined and designated from outside once and after that, every boards can work independently, without being managed from outside.
+
+### Using promises to perform synchronous and asynchronous actions
+As any action of the box may precede and/or succeed another one and because its duration cannot always be known,  all major functions are written to use es2015 promises. Using promises offers a flexible way to orchestrate operations while keeping logically traceable and understandable. Plus, is allows an adaptive reaction on failures and an easy error handling.
+
+### Boxes _Independence_ 
+As this installation should work a whole day without necessitating the external control of a human, the boxes where made totally independent. A box class defines exactly which action has to be performed once started. An instance of every component of this box is available and manipulable, as every box is built and works the same way. 
+
+The communication between one box and the other is done using mqtt. For instance, when a Box is about to speak, it will first send an mqtt event to its next sibling box, this second will lift up to show that it's listening and will send back another event called "ready to listen" which will cause the first box to speak further.
+
+## The classes
 ### [_BoardChain_ class](http://fh-potsdam.github.io/connecting-bits/class/js/index.js~BoardsChain.html) - index.js
 - Loads and extends the config
   - **boardName:** Any name used to identify your photon board
@@ -55,7 +69,6 @@ The code is organized in way that separates concerns and that keeps components a
 
 ### [_Infrared_ class](http://fh-potsdam.github.io/connecting-bits/class/js/components/infrared/index.js~Infrared.html) - components/infrared/index.js
 - Has a method to start detecting presence: [detectPresence()](http://fh-potsdam.github.io/connecting-bits/class/js/components/infrared/index.js~Infrared.html#instance-method-detectPresence) that returns a promise which resolves after a long presence is detected (Presence detected at start AND after x amount of time) 
-
 
 ### [__Light__ class](http://fh-potsdam.github.io/connecting-bits/class/js/components/light/index.js~Light.html) - components/light/index.js
 - Makes one box's LEDs to start or stop blinking
@@ -89,6 +102,15 @@ The code is organized in way that separates concerns and that keeps components a
 ### [__Translate__ class](http://fh-potsdam.github.io/connecting-bits/class/js/components/translator/index.js~Translate.html) - components/translator/index.js
 - Uses the google translate API to convert the converted text into another language  
 
-...
+## Utilities
+
+### [__BoardsUtil__ class](http://fh-potsdam.github.io/connecting-bits/class/js/utils/boardsUtil.js~BoardsUtil.html) - utils/boardsUtil.js
+- Helper to initialize Johnny Five board instances
+
+### [__ClientsUtil__ class](http://fh-potsdam.github.io/connecting-bits/class/js/utils/clientsUtil.js~ClientsUtil.html) - utils/clientsUtil.js
+- Helper to initialize Shiftr client instances
+
+### [__LogUtil__ class](http://fh-potsdam.github.io/connecting-bits/class/js/utils/logUtil.js~LogUtil.html) - utils/logUtil.js
+- Nicely formatted color coded logs for node (home built with [chalk](https://www.npmjs.com/package/chalk)) 
 
 @miduku and @Ourelius, please help me by documenting the parts you wrote 
