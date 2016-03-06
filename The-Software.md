@@ -13,7 +13,7 @@ The major tools used consist of:
 ## The build process
 We used a build process to benefit of some advantages when writing code and to optimize our workflow. To define and manage our build tasks we use [Gulp.js](http://gulpjs.com/). In our gulpfile (the configuration file) you can find the following tasks:
 - **clean-js**: To remove the destination folder before each build operation (using [gulp-rimraf](https://www.npmjs.com/package/gulp-rimraf)
-- **babel**: To compile ECMAScript 2015 and ECMAScript 2016 javascript info ECMAScript5 javascript (using [babel](https://babeljs.io/))
+- **babel**: To compile ECMAScript 2015 and ECMAScript 2016 javascript into ECMAScript5 javascript (using [babel](https://babeljs.io/))
 - **serve**: To reload the node server on crashes and file changes (using [nodemon](http://nodemon.io/))
 - **lint-js**: To lint the javascript file and ensure code consistency (using [ESLint](http://eslint.org/))
 - **document-js**: To generate a code documentation (using [ESDoc](https://esdoc.org/))
@@ -43,12 +43,12 @@ The code is organized in way that separates concerns and that keeps components a
 In order to connect the boxes together and to manage at what time which action is to be performed, each Box has been assigned a class that manages itself independently. In other words, for each box there is one instance of the box class with as only difference a configuration object containing a name, a reference to its direct siblings, the relevant mqtt and j5 ids. These unique informations are defined and designated from outside once and after that, every boards can work independently, without being managed from outside.
 
 ### Using promises to perform synchronous and asynchronous actions
-As any action of the box may precede and/or succeed another one and because its duration cannot always be known,  all major functions are written to use es2015 promises. Using promises offers a flexible way to orchestrate operations while keeping logically traceable and understandable. Plus, is allows an adaptive reaction on failures and an easy error handling.
+As any action of the box may precede and/or succeed another one and because its duration cannot always be known,  all major functions are written to use es2015 promises. Using promises offers a flexible way to orchestrate operations while keeping them logically traceable and understandable. On top of it, they allow an adaptive reaction on failures and an easy handling of errors.
 
 ### Boxes _Independence_ 
-As this installation should work a whole day without necessitating the external control of a human, the boxes where made totally independent. A box class defines exactly which action has to be performed once started. An instance of every component of this box is available and manipulable, as every box is built and works the same way. 
+Because this installation should work a whole day without necessitating the external control of a human, the boxes were made totally independent. As every box is built and works the same way, any of them can [start the show](http://fh-potsdam.github.io/connecting-bits/class/js/components/box/index.js~Box.html#instance-method-startTheShow). As the chain starts, all boxes know what to do and when to stop. 
 
-The communication between one box and the other is done using mqtt. For instance, when a Box is about to speak, it will first send an mqtt event to its next sibling box, this second will lift up to show that it's listening and will send back another event called "ready to listen" which will cause the first box to speak further.
+The communication between one box and the other is done using mqtt. For instance, when a Box is about to speak, it will first send an mqtt event to the topics its next sibling box is subscribed. Then, this second will lift up to show that it's listening and it will send back another event called "ready to listen" which will cause the first box to speak further. 
 
 ## The classes
 ### [_BoardChain_ class](http://fh-potsdam.github.io/connecting-bits/class/js/index.js~BoardsChain.html) - index.js
@@ -112,5 +112,3 @@ The communication between one box and the other is done using mqtt. For instance
 
 ### [__LogUtil__ class](http://fh-potsdam.github.io/connecting-bits/class/js/utils/logUtil.js~LogUtil.html) - utils/logUtil.js
 - Nicely formatted color coded logs for node (home built with [chalk](https://www.npmjs.com/package/chalk)) 
-
-@miduku and @Ourelius, please help me by documenting the parts you wrote 
