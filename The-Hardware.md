@@ -8,5 +8,3 @@
 * 1x Speaker
 * 1x 3,5mm 4-pole jack adapter (2 TRS jack to 1 TRRS jack for Mac Mini)
 * 3x LED (3,3V)
-
-(more coming soon)
