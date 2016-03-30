@@ -1,1 +1,1 @@
-Welcome to the connecting-bits wiki!
+Welcome to our wiki!
