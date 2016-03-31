@@ -1,5 +1,6 @@
 # The components used
 
+* 1x Mac mini
 * 3x Particle Photon
 * 6x Servomotor (600g, 6V)
 * 1x Computer (Mac Mini)
